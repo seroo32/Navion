@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Navion Ultra</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="map-panel">
+      <div id="map"></div>
+      <div class="brand glass">
+        <div><span>Navion Ultra</span><b>Premium Navigation</b></div>
+        <button id="locateBtn" class="round">⌖</button>
+      </div>
+      <section class="planner glass">
+        <div class="input-row"><span>Start</span><input id="startInput" value="Mein Standort" autocomplete="off"></div>
+        <div class="input-row"><span>Ziel</span><input id="endInput" placeholder="Adresse, Stadt oder Ort" autocomplete="off"></div>
+        <div class="toolbar">
+          <div class="segmented" id="modeTabs">
+            <button class="active" data-mode="driving">Auto</button><button data-mode="cycling">Bike</button><button data-mode="walking">Fuß</button>
+          </div>
+          <button id="routeBtn" class="primary">Route</button>
+        </div>
+        <div class="filters" id="filters">
+          <button data-filter="eco">Eco</button><button data-filter="avoidHighways">Autobahn meiden</button><button data-filter="avoidTolls">Maut meiden</button><button data-filter="parking">Parken am Ziel</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="sheet glass">
+      <nav class="tabs" id="tabs">
+        <button class="active" data-tab="overview">Übersicht</button><button data-tab="routes">Routen</button><button data-tab="live">Live</button><button data-tab="places">Orte</button><button data-tab="assist">Assistent</button><button data-tab="settings">Setup</button>
+      </nav>
+
+      <section class="pane active" id="overview">
+        <div class="hero"><span id="eta">—</span><small>Ankunft</small></div>
+        <div class="metrics">
+          <article><b id="distance">—</b><span>Distanz</span></article><article><b id="duration">—</b><span>Dauer</span></article><article><b id="weather">—</b><span>Wetter am Ziel</span></article><article><b id="aqi">—</b><span>Luftqualität</span></article>
+        </div>
+        <div id="smartBrief" class="brief">Gib ein Ziel ein. Danach bewertet Navion Route, Wetter, Luft, Kosten und Komfort.</div>
+        <div class="nav-actions"><button id="startNavBtn" class="start-nav" disabled>Navigation starten</button><button id="stopNavBtn" class="stop-nav" hidden>Beenden</button></div>
+        <div id="navStatus" class="nav-status">Noch keine aktive Navigation.</div>
+        <div class="mini-cards"><div><b id="fuelCost">—</b><span>Kosten geschätzt</span></div><div><b id="comfortScore">—</b><span>Komfortscore</span></div></div>
+      </section>
+
+      <section class="pane" id="routes">
+        <h2>Routenoptionen</h2>
+        <div id="routeOptions" class="option-list"></div>
+        <ol id="steps" class="steps"></ol>
+      </section>
+
+      <section class="pane" id="live">
+        <h2>Live-Daten</h2>
+        <div class="live-grid">
+          <div><b>Wetter</b><span id="liveWeather">bereit</span></div><div><b>Regen</b><span id="rainRisk">—</span></div><div><b>Wind</b><span id="wind">—</span></div><div><b>UV</b><span id="uv">—</span></div><div><b>Verkehr</b><span>Premium-Key nötig</span></div><div><b>Sperrungen</b><span>Premium-Key nötig</span></div>
+        </div>
+        <p class="note">Live-Verkehr, Blitzer und Parkhaus-Auslastung sind nicht zuverlässig kostenlos weltweit verfügbar. Die App ist dafür vorbereitet.</p>
+      </section>
+
+      <section class="pane" id="places">
+        <h2>Umgebung am Ziel</h2>
+        <div class="poi-buttons"><button data-poi="fuel">Tankstellen</button><button data-poi="charging">Ladesäulen</button><button data-poi="parking">Parken</button><button data-poi="pharmacy">Apotheken</button><button data-poi="restaurant">Essen</button></div>
+        <div id="poiList" class="poi-list">Nach einer Route werden passende Orte am Ziel geladen.</div>
+      </section>
+
+      <section class="pane" id="assist">
+        <h2>KI-Fahrassistent</h2>
+        <div id="assistantText" class="assistant-card">Noch keine Route aktiv.</div>
+        <div class="feature-grid"><button>Sprachführung vorbereitet</button><button>Müdigkeitscheck</button><button>Pausenplanung</button><button>Kleidung am Ziel</button><button>Eco-Coach</button><button>Fahrtenbuch</button></div>
+      </section>
+
+      <section class="pane" id="settings">
+        <h2>Premium-Setup</h2>
+        <div class="setting"><b>Routing</b><span>OSRM Demo aktiv, OpenRouteService optional</span></div>
+        <div class="setting"><b>Karten</b><span>OpenStreetMap/Leaflet</span></div>
+        <div class="setting"><b>Wetter & Luft</b><span>Open-Meteo</span></div>
+        <div class="setting"><b>POI</b><span>OpenStreetMap Overpass</span></div>
+        <div class="setting"><b>Produktion</b><span>Eigener Routing-/Tile-Server empfohlen</span></div>
+      </section>
+    </aside>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
